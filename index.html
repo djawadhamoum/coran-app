@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecteur Coran — Arabe & Français</title>
+
+    <!-- Réglages Application Mobile (PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Coran">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>📖 Lecteur du Coran</h1>
+            <p class="subtitle">Écoute verset par verset avec traduction audio en français</p>
+        </header>
+
+        <!-- Panneau de réglages -->
+        <section class="controls-panel">
+            <div class="control-group">
+                <label for="surah-select">Sourate</label>
+                <select id="surah-select"></select>
+            </div>
+
+            <div class="control-group">
+                <label for="reciter-select">Récitateur</label>
+                <select id="reciter-select">
+                    <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+                    <option value="ar.abdulbasitmurattal">Abdul Basit (Murattal)</option>
+                    <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+                    <option value="ar.minshawi">Mohamed Siddiq El-Minshawi</option>
+                    <option value="ar.mahermuaiqly">Maher Al Muaiqly</option>
+                    <option value="ar.abdurrahmaansudais">Abdurrahmaan As-Sudais</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="mode-select">Mode Audio</label>
+                <select id="mode-select">
+                    <option value="ar-fr">🇸🇦 Arabe puis 🇫🇷 Français (alterné)</option>
+                    <option value="ar">🇸🇦 Arabe uniquement</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Barre de lecture fixe -->
+        <section class="player-bar">
+            <button id="btn-prev" title="Verset précédent">⏮</button>
+            <button id="btn-play" class="play-btn">▶ Lecture</button>
+            <button id="btn-next" title="Verset suivant">⏭</button>
+            <span id="status-badge" class="status-badge">Prêt</span>
+        </section>
+
+        <!-- Liste des versets -->
+        <main id="verses-container">
+            <p class="loading-text">Chargement de la sourate...</p>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js");
+        }
+    </script>
+</body>
+</html>
