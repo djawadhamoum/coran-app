@@ -1,13 +1,14 @@
 :root {
-    --bg-main: #070d17;
-    --bg-card: #111b2e;
-    --bg-card-active: #132a33;
-    --border: #1e2d4a;
-    --emerald: #10b981;
-    --emerald-glow: rgba(16, 185, 129, 0.22);
-    --gold: #fbbf24;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
+    --bg-main: #09090b;
+    --bg-surface: #111114;
+    --bg-glass: rgba(15, 15, 18, 0.84);
+    --border-hairline: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --accent: #d6b88d;
+    --accent-tint: rgba(214, 184, 141, 0.07);
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #63636e;
 }
 
 * {
@@ -18,26 +19,39 @@
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-main);
-    background-image: radial-gradient(circle at top center, rgba(16, 185, 129, 0.12), transparent 45%);
-    color: var(--text-main);
-    line-height: 1.6;
-    padding: 16px 16px 195px 16px;
+    color: var(--text-primary);
+    line-height: 1.65;
+    padding: 20px 18px 200px 18px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 3px;
 }
 
 .app-container {
-    max-width: 720px;
+    max-width: 680px;
     margin: 0 auto;
 }
 
-/* Header */
+/* ==================== HEADER ÉPURÉ ==================== */
 .app-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
-    padding: 4px 2px;
+    padding: 6px 0 24px 0;
+    border-bottom: 1px solid var(--border-hairline);
+    margin-bottom: 24px;
 }
 
 .brand {
@@ -47,64 +61,64 @@ body {
 }
 
 .brand-icon {
-    font-size: 28px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    width: 46px;
-    height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 14px;
+    font-size: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6b88d' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px;
 }
 
 .app-header h1 {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text-main);
-    letter-spacing: -0.3px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: var(--text-primary);
+    line-height: 1.2;
 }
 
 .subtitle {
     color: var(--text-muted);
     font-size: 12px;
+    font-weight: 400;
 }
 
 .resume-badge {
-    background: rgba(16, 185, 129, 0.15);
-    color: var(--emerald);
-    border: 1px solid rgba(16, 185, 129, 0.4);
+    background: var(--accent-tint);
+    color: var(--accent);
+    border: 1px solid rgba(214, 184, 141, 0.25);
     font-size: 11px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 20px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 99px;
+    letter-spacing: 0.2px;
 }
 
-/* Gestion des onglets */
+/* ==================== ONGLETS ==================== */
 .tab-view {
     display: none;
-    animation: fadeIn 0.25s ease;
+    animation: smoothFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tab-view.active {
     display: block;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
+@keyframes smoothFade {
+    from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Panneau de réglages */
+/* ==================== SÉLECTEURS MINIMALISTES ==================== */
 .controls-panel {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    background: var(--bg-card);
-    padding: 16px;
-    border-radius: 20px;
-    margin-bottom: 16px;
-    border: 1px solid var(--border);
+    gap: 10px;
+    margin-bottom: 28px;
 }
 
 .full-width {
@@ -119,238 +133,290 @@ body {
 
 .control-group label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
+    padding-left: 2px;
 }
 
 select, input[type="text"] {
-    background: var(--bg-main);
-    color: var(--text-main);
-    border: 1px solid var(--border);
-    padding: 11px 12px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-hairline);
+    padding: 12px 14px;
     border-radius: 12px;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
+    font-weight: 500;
     outline: none;
     width: 100%;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+select {
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 15px;
+    cursor: pointer;
+}
+
+select:hover, input[type="text"]:hover {
+    border-color: var(--border-strong);
 }
 
 select:focus, input[type="text"]:focus {
-    border-color: var(--emerald);
+    border-color: var(--accent);
 }
 
-/* Bannière de Sourate */
+/* ==================== EN-TÊTE DE SOURATE (FAÇON LIVRE) ==================== */
 .surah-banner {
-    background: linear-gradient(135deg, #0f292e 0%, #111b2e 100%);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    border-radius: 20px;
-    padding: 20px;
     text-align: center;
-    margin-bottom: 18px;
+    padding: 28px 16px 32px 16px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-hairline);
 }
 
 .banner-ar {
     font-family: 'Amiri', serif;
-    font-size: 32px;
-    color: var(--gold);
-    margin-bottom: 4px;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 0;
+    margin-bottom: 6px;
 }
 
 .banner-fr {
     font-size: 13px;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 400;
+    letter-spacing: 0.4px;
 }
 
-/* Cartes des versets */
-#verses-container, .hadiths-list {
+/* ==================== LISTE DES VERSETS (STYLE MUSHAF / ÉDITORIAL) ==================== */
+#verses-container {
     display: flex;
     flex-direction: column;
-    gap: 14px;
 }
 
-.verse-card, .hadith-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 18px;
+.verse-card {
+    background: transparent;
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 28px 14px;
     cursor: pointer;
-    transition: transform 0.15s, border-color 0.25s, background-color 0.25s;
+    transition: background-color 0.25s ease;
+    border-radius: 0;
 }
 
-.verse-card:active {
-    transform: scale(0.99);
+.verse-card:hover {
+    background-color: rgba(255, 255, 255, 0.015);
 }
 
 .verse-card.active {
-    border: 1.5px solid var(--emerald);
-    background: var(--bg-card-active);
-    box-shadow: 0 8px 25px var(--emerald-glow);
+    background-color: var(--accent-tint);
+    border-radius: 14px;
+    border-bottom-color: transparent;
 }
 
 .verse-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
 }
 
 .verse-number {
-    background: var(--bg-main);
-    color: var(--emerald);
-    font-weight: 700;
+    color: var(--text-muted);
+    font-weight: 500;
     font-size: 12px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
+    letter-spacing: 0.3px;
+}
+
+.verse-card.active .verse-number {
+    color: var(--accent);
+    font-weight: 600;
 }
 
 .verse-playing-tag {
-    font-size: 12px;
-    color: var(--gold);
-    font-weight: 600;
+    font-size: 11.5px;
+    color: var(--accent);
+    font-weight: 500;
 }
 
 .arabic-text {
     font-family: 'Amiri', serif;
-    font-size: 29px;
+    font-size: 31px;
     text-align: right;
     direction: rtl;
-    line-height: 2.1;
-    color: #ffffff;
-    margin-bottom: 14px;
+    line-height: 2.25;
+    color: #fafafa;
+    margin-bottom: 18px;
+    font-weight: 400;
 }
 
 .french-text {
     font-size: 15px;
-    color: #cbd5e1;
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-    line-height: 1.65;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-weight: 400;
 }
 
-/* Lecteur flottant au-dessus de la barre de navigation */
+.verse-card.active .french-text {
+    color: var(--text-primary);
+}
+
+/* ==================== LECTEUR FLOTTANT (STYLE APPLE MUSIC) ==================== */
 .floating-player {
     position: fixed;
-    bottom: 76px;
+    bottom: 78px;
     left: 50%;
     transform: translateX(-50%);
-    width: calc(100% - 24px);
-    max-width: 700px;
+    width: calc(100% - 28px);
+    max-width: 660px;
     z-index: 20;
-    background: rgba(17, 27, 46, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(16, 185, 129, 0.45);
-    border-radius: 22px;
-    padding: 10px 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    background: var(--bg-glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 12px 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
 }
 
 .player-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .status-badge {
     font-size: 12px;
-    color: var(--gold);
-    font-weight: 600;
+    color: var(--text-secondary);
+    font-weight: 500;
 }
 
 .repeat-btn {
-    background: var(--bg-main);
+    background: transparent;
     color: var(--text-muted);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-hairline);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     padding: 4px 10px;
-    border-radius: 14px;
+    border-radius: 99px;
     cursor: pointer;
+    transition: all 0.2s;
 }
 
 .repeat-btn.active {
-    color: var(--emerald);
-    border-color: var(--emerald);
-    background: rgba(16, 185, 129, 0.15);
+    color: var(--accent);
+    border-color: rgba(214, 184, 141, 0.4);
+    background: var(--accent-tint);
 }
 
 .player-controls {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
 }
 
 .ctrl-btn {
-    background: #1e293b;
-    color: white;
-    border: none;
-    width: 42px;
-    height: 42px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-hairline);
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    font-size: 16px;
+    font-size: 14px;
     cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.ctrl-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
 }
 
 .play-btn {
-    background: var(--emerald);
-    color: #042219;
+    background: var(--text-primary);
+    color: var(--bg-main);
     border: none;
-    font-weight: 700;
-    font-size: 15px;
+    font-weight: 600;
+    font-size: 14px;
     padding: 10px 28px;
-    border-radius: 24px;
+    border-radius: 99px;
     cursor: pointer;
     flex: 1;
-    max-width: 200px;
+    max-width: 190px;
+    transition: transform 0.15s, opacity 0.2s;
 }
 
-/* Section Hadiths */
+.play-btn:hover {
+    opacity: 0.92;
+}
+
+.play-btn:active {
+    transform: scale(0.97);
+}
+
+/* ==================== SECTION HADITHS ==================== */
 .random-btn {
-    background: linear-gradient(135deg, var(--emerald), #059669);
-    color: #042219;
-    border: none;
+    background: var(--bg-surface);
+    color: var(--accent);
+    border: 1px solid rgba(214, 184, 141, 0.3);
     padding: 12px;
     border-radius: 12px;
-    font-weight: 700;
-    font-size: 14px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 13.5px;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-.hadith-spotlight {
-    background: linear-gradient(135deg, #1a2436 0%, #111b2e 100%);
-    border: 1.5px solid var(--gold);
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 18px;
+.random-btn:hover {
+    background: var(--accent-tint);
+}
+
+.hadiths-list {
+    display: flex;
+    flex-direction: column;
 }
 
 .hadith-card {
-    cursor: default;
+    background: transparent;
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 26px 12px;
+}
+
+.hadith-spotlight {
+    background: var(--accent-tint);
+    border: 1px solid rgba(214, 184, 141, 0.25);
+    border-radius: 16px;
+    padding: 22px 18px;
+    margin-bottom: 16px;
 }
 
 .hadith-tag {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 500;
 }
 
-/* Barre de navigation inférieure native */
+/* ==================== BARRE DE NAVIGATION INFÉRIEURE ==================== */
 .bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    height: 68px;
-    background: rgba(7, 13, 23, 0.96);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border);
+    height: 66px;
+    background: rgba(9, 9, 11, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-hairline);
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -364,30 +430,39 @@ select:focus, input[type="text"]:focus {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
     cursor: pointer;
-    padding: 6px 24px;
+    padding: 6px 28px;
     font-family: inherit;
     transition: color 0.2s;
 }
 
 .nav-item.active {
-    color: var(--emerald);
+    color: var(--text-primary);
 }
 
 .nav-icon {
-    font-size: 20px;
+    font-size: 18px;
+    filter: grayscale(100%);
+    opacity: 0.65;
+    transition: opacity 0.2s;
+}
+
+.nav-item.active .nav-icon {
+    opacity: 1;
 }
 
 .nav-label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: 0.2px;
 }
 
 .loading-text {
     text-align: center;
     color: var(--text-muted);
-    padding: 36px 16px;
+    font-size: 14px;
+    padding: 48px 16px;
 }
 
 @media (max-width: 520px) {
@@ -395,6 +470,6 @@ select:focus, input[type="text"]:focus {
         grid-template-columns: 1fr;
     }
     .arabic-text {
-        font-size: 25px;
+        font-size: 27px;
     }
 }
