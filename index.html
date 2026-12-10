@@ -2,67 +2,142 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lecteur Coran — Arabe & Français</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Noor — Coran & Hadiths</title>
 
     <!-- Réglages Application Mobile (PWA) -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#10b981">
+    <meta name="theme-color" content="#070d17">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Coran">
+    <meta name="apple-mobile-web-app-title" content="Noor">
+
+    <!-- Polices modernes + Calligraphie arabe authentique -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="app-container">
-        <header>
-            <h1>📖 Lecteur du Coran</h1>
-            <p class="subtitle">Écoute verset par verset avec traduction audio en français</p>
+        <!-- En-tête compact façon appli mobile -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">☪️</span>
+                <div>
+                    <h1>Noor</h1>
+                    <p class="subtitle">Coran Audio & Hadiths</p>
+                </div>
+            </div>
+            <span id="resume-badge" class="resume-badge" hidden>Reprise auto</span>
         </header>
 
-        <!-- Panneau de réglages -->
-        <section class="controls-panel">
-            <div class="control-group">
-                <label for="surah-select">Sourate</label>
-                <select id="surah-select"></select>
+        <!-- ==================== ONGLET 1 : CORAN ==================== -->
+        <div id="tab-quran" class="tab-view active">
+            
+            <!-- Réglages -->
+            <section class="controls-panel">
+                <div class="control-group full-width">
+                    <label for="surah-select">Sourate</label>
+                    <select id="surah-select"></select>
+                </div>
+
+                <div class="control-group">
+                    <label for="reciter-select">Récitateur (14)</label>
+                    <select id="reciter-select">
+                        <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+                        <option value="ar.abdulbasitmurattal">Abdul Basit (Murattal)</option>
+                        <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+                        <option value="ar.husarymujawwad">Al-Husary (Mujawwad)</option>
+                        <option value="ar.minshawi">Mohamed Siddiq El-Minshawi</option>
+                        <option value="ar.mahermuaiqly">Maher Al Muaiqly</option>
+                        <option value="ar.abdurrahmaansudais">Abdurrahmaan As-Sudais</option>
+                        <option value="ar.saoodshuraym">Saood Ash-Shuraym</option>
+                        <option value="ar.shaatree">Abu Bakr Ash-Shaatree</option>
+                        <option value="ar.ahmedajamy">Ahmed Al-Ajamy</option>
+                        <option value="ar.hudhaify">Ali Al-Hudhaify</option>
+                        <option value="ar.muhammadayyoub">Muhammad Ayyoub</option>
+                        <option value="ar.muhammadjibreel">Muhammad Jibreel</option>
+                        <option value="ar.abdullahbasfar">Abdullah Basfar</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="mode-select">Mode Audio</label>
+                    <select id="mode-select">
+                        <option value="ar-fr">🇸🇦 Arabe + 🇫🇷 Français</option>
+                        <option value="ar">🇸🇦 Arabe uniquement</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Bannière de la sourate en cours -->
+            <div id="surah-banner" class="surah-banner">
+                <h2 id="surah-title-ar" class="banner-ar">سُورَةُ ٱلْفَاتِحَةِ</h2>
+                <p id="surah-title-fr" class="banner-fr">1. Al-Faatiha • 7 versets</p>
             </div>
 
-            <div class="control-group">
-                <label for="reciter-select">Récitateur</label>
-                <select id="reciter-select">
-                    <option value="ar.alafasy">Mishary Rashid Alafasy</option>
-                    <option value="ar.abdulbasitmurattal">Abdul Basit (Murattal)</option>
-                    <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
-                    <option value="ar.minshawi">Mohamed Siddiq El-Minshawi</option>
-                    <option value="ar.mahermuaiqly">Maher Al Muaiqly</option>
-                    <option value="ar.abdurrahmaansudais">Abdurrahmaan As-Sudais</option>
-                </select>
-            </div>
+            <!-- Liste des versets -->
+            <main id="verses-container">
+                <p class="loading-text">Chargement de la sourate...</p>
+            </main>
 
-            <div class="control-group">
-                <label for="mode-select">Mode Audio</label>
-                <select id="mode-select">
-                    <option value="ar-fr">🇸🇦 Arabe puis 🇫🇷 Français (alterné)</option>
-                    <option value="ar">🇸🇦 Arabe uniquement</option>
-                </select>
-            </div>
-        </section>
+            <!-- Lecteur audio flottant en bas -->
+            <section class="floating-player">
+                <div class="player-info">
+                    <span id="status-badge" class="status-badge">Prêt</span>
+                    <button id="btn-repeat" class="repeat-btn" title="Répéter le verset en boucle">🔁 Boucle : Off</button>
+                </div>
+                <div class="player-controls">
+                    <button id="btn-prev" class="ctrl-btn" title="Verset précédent">⏮</button>
+                    <button id="btn-play" class="play-btn">▶ Lecture</button>
+                    <button id="btn-next" class="ctrl-btn" title="Verset suivant">⏭</button>
+                </div>
+            </section>
+        </div>
 
-        <!-- Barre de lecture fixe -->
-        <section class="player-bar">
-            <button id="btn-prev" title="Verset précédent">⏮</button>
-            <button id="btn-play" class="play-btn">▶ Lecture</button>
-            <button id="btn-next" title="Verset suivant">⏭</button>
-            <span id="status-badge" class="status-badge">Prêt</span>
-        </section>
+        <!-- ==================== ONGLET 2 : HADITHS ==================== -->
+        <div id="tab-hadith" class="tab-view">
+            <section class="controls-panel">
+                <div class="control-group">
+                    <label for="hadith-collection">Recueil</label>
+                    <select id="hadith-collection">
+                        <option value="nawawi">Les 40 Hadiths (An-Nawawi)</option>
+                        <option value="qudsi">Les 40 Hadiths Qudsi</option>
+                    </select>
+                </div>
 
-        <!-- Liste des versets -->
-        <main id="verses-container">
-            <p class="loading-text">Chargement de la sourate...</p>
-        </main>
+                <div class="control-group">
+                    <label for="hadith-search">Rechercher un thème</label>
+                    <input type="text" id="hadith-search" placeholder="Ex: intention, prière, paradis...">
+                </div>
+
+                <button id="btn-random-hadith" class="random-btn full-width">✨ Afficher un Hadith au hasard</button>
+            </section>
+
+            <!-- Carte Hadith mis en avant -->
+            <div id="hadith-spotlight" class="hadith-spotlight" hidden></div>
+
+            <!-- Liste des Hadiths -->
+            <section id="hadiths-container" class="hadiths-list">
+                <p class="loading-text">Chargement des Hadiths...</p>
+            </section>
+        </div>
     </div>
+
+    <!-- Barre de navigation native en bas de l'écran -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-target="tab-quran">
+            <span class="nav-icon">📖</span>
+            <span class="nav-label">Coran</span>
+        </button>
+        <button class="nav-item" data-target="tab-hadith">
+            <span class="nav-icon">📜</span>
+            <span class="nav-label">Hadiths</span>
+        </button>
+    </nav>
 
     <script src="script.js"></script>
     <script>
